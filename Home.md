@@ -119,6 +119,15 @@ Upon loading subsequent files, each record will be checked for duplication. If a
 
 ---
 
+## Custom Validation Schemata:
+Through the use of the "Validation Control" window, you can define custom validation criteria for your records. Simply click on any of the options under the "Lists" menu, and this will open the "Validation Control" window. From there, you can decide the fields for which you wish to enforce string validation, including only the "Employee", "Location", and "Department" fields for now (this may be expanded in later updates). String validation means that any record that doesn't have an accepted value in a particular field will be automatically invalidated. This can be used to great effect as a form of filtering, when used properly.
+
+To set up the system as a whitelist, simply add those values you wish to validate. For example, if you want to include only those records with "Alice" and "Bob" in the "Employee" field, click on the "Employees" tab, type "Alice" into the entry box near the bottom, and click "Add New Entry," and then repeat the process with "Bob".
+
+To set up the system as a blacklist, first click the "Auto-Populate" button in the field you wish to define. This will fill the list with every unique entry that is currently loaded into that field. From there, you can click on the entries you wish to exclude and click the "Delete Entry" button to invalidate records containing that string.
+
+---
+
 ## Record Modification:
 The values in each cell can be modified per-record by double-left-clicking any individual record (multiple-selection is not supported). This will open a top-level window in which the record's individual cells can be modified. Then click "Accept" to accept the changes, or "Cancel" to revert them. Note that modifying a record will re-evaluate it for completion and mathematical accuracy.
 
