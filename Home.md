@@ -120,11 +120,17 @@ Upon loading subsequent files, each record will be checked for duplication. If a
 ---
 
 ## Custom Validation Schemata:
-Through the use of the "Validation Control" window, you can define custom validation criteria for your records. Simply click on any of the options under the "Lists" menu, and this will open the "Validation Control" window. From there, you can decide the fields for which you wish to enforce string validation, including only the "Employee", "Location", and "Department" fields for now (this may be expanded in later updates). String validation means that any record that doesn't have an accepted value in a particular field will be automatically invalidated. This can be used to great effect as a form of filtering, when used properly.
+Through the use of the "Validation Control" window, you can define custom validation criteria for your records. Simply click on any of the options under the "Lists" menu, and this will open the "Validation Control" window. From there, you can decide the fields for which you wish to enforce string validation, including only the "Employee", "Location", and "Department" fields for now (this may be expanded in later updates). String validation means that any record that doesn't have an accepted value in a particular field will be automatically invalidated.
 
-To set up the system as a whitelist, simply add those values you wish to validate. For example, if you want to include only those records with "Alice" and "Bob" in the "Employee" field, click on the "Employees" tab, type "Alice" into the entry box near the bottom, and click "Add New Entry," and then repeat the process with "Bob".
+While this was originally designed to be a means of detecting spelling and capitalization errors and other typos in string fields, it can also be used to great effect as a form of blacklist/whitelist filtering, especially when used with the "Auto-Populate" functionality.
 
-To set up the system as a blacklist, first click the "Auto-Populate" button in the field you wish to define. This will fill the list with every unique entry that is currently loaded into that field. From there, you can click on the entries you wish to exclude and click the "Delete Entry" button to invalidate records containing that string.
+To set up the system as a blacklist, first click the "Auto-Populate" button in the tab you wish to define. This will fill that tab's validation list with every unique entry that is currently loaded into the associated field. From there, you can click on the entries you wish to remove from the document, and then click the "Delete Entry" button to remove it from the list. After closing the "Validation Control" window, _SalesTrax_ will re-evaluate and invalidate all records containing strings you removed from the list, leaving only those that were still present in the validation list.
+
+To set up the system as a whitelist, simply add those values you wish to validate. For example, if you want to include only those records with "Alice" and "Bob" in the "Employee" field, click on the "Employees" tab, type "Alice" into the entry box near the bottom, and click "Add New Entry," and then repeat the process with "Bob". After you've adjusted the list to your specifications, just close the window, and _SalesTrax_ will re-evaluate all of the currently loaded records.
+
+If you decide not to use the system at all for one or more validation fields, simply open the "Validation Control" window to that field's tab and remove all entries from the validation list. This will toggle off the entire system for that field, restoring all of the records it had previously invalidated.
+
+* _Note: When invalid records are re-validated due to list updates in the "Validation Control" tab, they will be restored to the document with "Temporary" status, regardless of whatever status they may have had prior to invalidation. At the moment, there is no way to restore them to their previous status; records will **always** be "Temporary" upon re-validation._
 
 ---
 
